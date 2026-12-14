@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org).
 
+## [1.0.3] - 2026-12-14
+
+### Security
+
+- Updated dependencies to clear all known advisories (`bun audit` now reports none):
+  - `@modelcontextprotocol/server` 2.0.0 → 2.5.0: fixes one HTTP client's messages reaching another on shared server instances, memory exhaustion from a single request, and bearer tokens issued for another service being accepted.
+  - `agents` 0.24.0 → 0.36.2, which pulls in patched `@modelcontextprotocol/sdk`, `hono`, `body-parser`, `fast-uri`, `qs` and `ip-address`.
+  - `zod` 4.6.5 → 4.6.7: fixes memory exhaustion while validating oversized collections.
+  - `@cloudflare/workers-oauth-provider` 1.0.0 → 1.4.2.
+  - Development tools: `wrangler` 4.173.1 (patched `undici`, `ws`, `sharp`), and `cross-spawn` 7.1.2.
+
 ## [1.0.2] - 2026-09-24
 
 ### Security
@@ -35,6 +46,7 @@ First release.
 - `bun run setup`, `rotate-password` and `set-ynab-token` helper scripts, and Deploy to Cloudflare support.
 - Plain HTTP requests redirect to HTTPS.
 
+[1.0.3]: https://github.com/Jonah-Lam/ynab-mcp-server/releases/tag/v1.0.3
 [1.0.2]: https://github.com/Jonah-Lam/ynab-mcp-server/releases/tag/v1.0.2
 [1.0.1]: https://github.com/Jonah-Lam/ynab-mcp-server/releases/tag/v1.0.1
 [1.0.0]: https://github.com/Jonah-Lam/ynab-mcp-server/releases/tag/v1.0.0
